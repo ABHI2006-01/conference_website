@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}GCP NextGen Summit 2026 - Schedule & Agenda{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-container">
+        <span class="badge-accent">June 25, 2026</span>
+        <h1 class="hero-title">Shaping the Future of <br><span class="text-gradient">Cloud & GenAI Technologies</span></h1>
+        <p class="hero-subtitle">
+            Join Google Cloud developers, engineers, and architects for a 1-day intensive deep dive into Vertex AI, Kubernetes, Cloud Spanner, and Serverless architectures.
+        </p>
+        
+        <div class="event-details-grid">
+            <div class="event-detail-card">
+                <div class="detail-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                <div class="detail-info">
+                    <span class="detail-label">Date</span>
+                    <span class="detail-value">June 25, 2026</span>
+                </div>
+            </div>
+            <div class="event-detail-card">
+                <div class="detail-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+                <div class="detail-info">
+                    <span class="detail-label">Location</span>
+                    <span class="detail-value">Bengaluru (HQ) & Virtual</span>
+                </div>
+            </div>
+            <div class="event-detail-card">
+                <div class="detail-icon"><i class="fa-solid fa-clock"></i></div>
+                <div class="detail-info">
+                    <span class="detail-label">Schedule</span>
+                    <span class="detail-value">09:00 AM - 04:30 PM IST</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Grid -->
+<section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-number">8</span>
+            <span class="stat-text">Deep-Dive Technical Talks</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">2</span>
+            <span class="stat-text">Focused Content Tracks</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">60</span>
+            <span class="stat-text">Min Lunch & Networking</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-text">Developer Centric</span>
+        </div>
+    </div>
+</section>
+
+<!-- Search & Filtering Section -->
+<section class="filter-section">
+    <div class="filter-container-box">
+        <h2 class="section-title-sm">Explore Schedule & Sessions</h2>
+        
+        <!-- Flask Fallback Search Form -->
+        <form action="/" method="GET" class="search-form" id="searchForm">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input 
+                    type="text" 
+                    name="q" 
+                    id="searchInput" 
+                    placeholder="Search by topic, speaker name, or keywords..." 
+                    value="{{ search_query }}"
+                    autocomplete="off"
+                >
+                {% if search_query %}
+                    <a href="?category={{ category_filter }}" class="clear-search-btn" title="Clear Search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </a>
+                {% endif %}
+            </div>
+            
+            <div class="filter-controls-row">
+                <div class="category-filters" id="categoryFilterContainer">
+                    <input type="hidden" name="category" id="categoryInput" value="{{ category_filter or 'all' }}">
+                    <button 
+                        type="button" 
+                        class="filter-btn {% if not category_filter or category_filter == 'all' %}active{% endif %}" 
+                        data-category="all"
+                        id="filter-btn-all"
+                    >
+                        All Tracks
+                    </button>
+                    <button 
+                        type="button" 
+                        class="filter-btn {% if category_filter == '1' %}active{% endif %}" 
+                        data-category="1"
+                        id="filter-btn-1"
+                    >
+                        <span class="track-indicator tag-ai"></span> AI & Data
+                    </button>
+                    <button 
+                        type="button" 
+                        class="filter-btn {% if category_filter == '2' %}active{% endif %}" 
+                        data-category="2"
+                        id="filter-btn-2"
+                    >
+                        <span class="track-indicator tag-infra"></span> Cloud Infra & DevOps
+                    </button>
+                    <button 
+                        type="button" 
+                        class="filter-btn filter-btn-saved" 
+                        data-category="saved"
+                        id="filter-btn-saved"
+                    >
+                        <i class="fa-solid fa-bookmark" style="color: var(--gcp-yellow);"></i> My Itinerary
+                    </button>
+                </div>
+                
+                <button type="submit" class="submit-search-btn">
+                    Filter <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Schedule Timeline -->
+<section class="schedule-section">
+    <div class="schedule-container">
+        
+        {% if is_filtered %}
+            <div class="filter-status-alert">
+                <span>Showing {{ total_talks_count }} talks matching your criteria.</span>
+                <a href="/" class="reset-filter-link">Reset all filters</a>
+            </div>
+        {% endif %}
+        
+        <div class="timeline" id="timelineContainer">
+            {% if schedule_items %}
+                {% for item in schedule_items %}
+                    
+                    {% if item.type == 'talk' %}
+                        <!-- Talk Timeline Node -->
+                        <div class="timeline-node talk-node" data-talk-id="{{ item.data.id }}" data-category="{{ item.data.category }}" data-title="{{ item.data.title.lower() }}" data-speakers="{% for spk in item.data.speakers %}{{ spk.first_name.lower() }} {{ spk.last_name.lower() }} {% endfor %}" data-description="{{ item.data.description.lower() }}">
+                            <div class="timeline-time">
+                                <div class="time-badge">{{ item.time }}</div>
+                            </div>
+                            
+                            <div class="timeline-marker">
+                                <div class="marker-dot {% if item.data.category == 1 %}dot-category1{% else %}dot-category2{% endif %}"></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            
+                            <div class="timeline-content">
+                                <div class="talk-card card-glow-{{ item.data.category }}">
+                                    <div class="talk-card-header">
+                                        <span class="category-pill {% if item.data.category == 1 %}pill-ai{% else %}pill-infra{% endif %}">
+                                            {% if item.data.category == 1 %}
+                                                <i class="fa-solid fa-brain"></i> {{ categories[1] }}
+                                            {% else %}
+                                                <i class="fa-solid fa-server"></i> {{ categories[2] }}
+                                            {% endif %}
+                                        </span>
+                                        <div class="talk-card-actions">
+                                            <button type="button" class="bookmark-btn" data-talk-id="{{ item.data.id }}" title="Bookmark this session" id="bookmark-btn-{{ item.data.id }}">
+                                                <i class="fa-regular fa-bookmark"></i>
+                                            </button>
+                                            <span class="talk-id-tag">Session #{{ item.data.id }}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <h3 class="talk-title">{{ item.data.title }}</h3>
+                                    
+                                    <p class="talk-description">{{ item.data.description }}</p>
+                                    
+                                    <div class="talk-speakers-section">
+                                        <h4 class="speakers-title">Featured Speakers</h4>
+                                        <div class="speakers-grid">
+                                            {% for speaker in item.data.speakers %}
+                                                <div class="speaker-pill">
+                                                    <div class="speaker-avatar">
+                                                        {{ speaker.first_name[0] }}{{ speaker.last_name[0] }}
+                                                    </div>
+                                                    <div class="speaker-details">
+                                                        <span class="speaker-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
+                                                        <a href="{{ speaker.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="linkedin-link" title="LinkedIn Profile" id="lnk-spk-{{ speaker.first_name.lower() }}-{{ speaker.last_name.lower() }}">
+                                                            <i class="fa-brands fa-linkedin"></i> linkedin
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% elif item.type == 'lunch' %}
+                        <!-- Lunch Break Node -->
+                        <div class="timeline-node break-node lunch-node" data-type="lunch">
+                            <div class="timeline-time">
+                                <div class="time-badge time-badge-break">{{ item.time }}</div>
+                            </div>
+                            
+                            <div class="timeline-marker">
+                                <div class="marker-dot dot-lunch"><i class="fa-solid fa-utensils"></i></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            
+                            <div class="timeline-content">
+                                <div class="break-card lunch-card">
+                                    <div class="break-icon-bg"><i class="fa-solid fa-utensils"></i></div>
+                                    <div class="break-details">
+                                        <h3 class="break-title">{{ item.title }} <span class="break-duration-tag">{{ item.duration }} Mins</span></h3>
+                                        <p class="break-description">{{ item.description }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- Coffee/Networking Break Node -->
+                        <div class="timeline-node break-node coffee-node" data-type="break">
+                            <div class="timeline-time">
+                                <div class="time-badge time-badge-break">{{ item.time }}</div>
+                            </div>
+                            
+                            <div class="timeline-marker">
+                                <div class="marker-dot dot-coffee"><i class="fa-solid fa-coffee"></i></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            
+                            <div class="timeline-content">
+                                <div class="break-card coffee-card">
+                                    <div class="break-icon-bg"><i class="fa-solid fa-coffee"></i></div>
+                                    <div class="break-details">
+                                        <h3 class="break-title">{{ item.title }}</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                {% endfor %}
+            {% else %}
+                <!-- Empty State -->
+                <div class="empty-state-card">
+                    <div class="empty-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                    <h3>No Sessions Found</h3>
+                    <p>We couldn't find any talks matching your search criteria. Try removing some filters or check your spelling.</p>
+                    <a href="/" class="empty-state-btn">Reset Filters</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GCP NextGen Summit 2026 - A premium 1-day technical conference highlighting cutting-edge Google Cloud technologies, Generative AI, Kubernetes, and Data Analytics.">
+    <meta name="keywords" content="Google Cloud, GCP, Vertex AI, Kubernetes, Cloud Spanner, Terraform, BigQuery, Serverless">
+    <title>{% block title %}GCP NextGen Summit 2026{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background glow elements for rich aesthetic visual effect -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header Section -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="brand">
+                <div class="brand-logo">
+                    <span class="logo-dot dot-blue"></span>
+                    <span class="logo-dot dot-red"></span>
+                    <span class="logo-dot dot-yellow"></span>
+                    <span class="logo-dot dot-green"></span>
+                </div>
+                <span class="brand-text">GCP NextGen <span class="text-gradient">Summit</span></span>
+            </a>
+            <div class="navbar-meta-info">
+                <span class="nav-meta-item"><i class="fa-regular fa-calendar"></i> June 25, 2026</span>
+                <span class="nav-meta-item"><i class="fa-solid fa-location-dot"></i> Bengaluru & Live Streamed</span>
+                <span class="nav-meta-item nav-itinerary-btn" id="navItineraryBtn" title="View Bookmarked Sessions">
+                    <i class="fa-solid fa-bookmark"></i> Saved (<span id="bookmarkCount">0</span>)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 GCP NextGen Summit. All rights reserved. Built with Python, Flask, and Vanilla Web Stack.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Code of Conduct</a>
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
